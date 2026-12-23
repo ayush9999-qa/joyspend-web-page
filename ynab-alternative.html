@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
-    <meta name="apple-itunes-app" content="app-id=6756809900">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YNAB Alternative, Free to Start — JoySpend</title>
     <meta name="description" content="Looking for a YNAB alternative? JoySpend tracks expenses and the emotion behind each one, with free core tools and optional paid AI.">
@@ -87,6 +86,15 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #fef9c3;
+            border-bottom: 1px solid #fde047;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-close { color: #475569; }
+        .is-iphone-notice .app-install-text { color: #0f172a; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #334155; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; color: #0f172a !important; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -172,14 +180,15 @@
         <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">A Free Core Tracker to Consider</h1>
         <p class="text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">YNAB charges ~$109/year. JoySpend has free core tracking and optional paid AI plans — and it does something YNAB can't: it tracks how your spending makes you feel.</p>
         <div class="flex flex-wrap justify-center gap-4">
-            <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden hover:translate-y-[-3px] transition-transform shadow-lg" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                <img src="/app-store-badge.svg" alt="Download on the App Store" class="h-14">
+            <a href="/#iphone-update" class="inline-flex flex-col justify-center h-14 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                <span class="text-xs text-slate-300">iPhone app</span>
+                <span class="text-sm font-bold">Temporarily unavailable</span>
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden hover:translate-y-[-3px] transition-transform shadow-lg" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                 <img src="/google-play-badge.svg" alt="Get it on Google Play" class="h-14">
             </a>
         </div>
-            <p class="store-listing-names text-xs text-slate-400 mt-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mt-4">Google Play: JoySpend: Mood Expense Tracker</p>
     </section>
 
     <!-- COMPARISON TABLE SECTION -->
@@ -203,7 +212,7 @@
                     </tr>
                     <tr class="hover:bg-slate-50/50 transition-colors">
                         <td class="p-5 border-b border-slate-100 font-semibold text-slate-900">Platforms</td>
-                        <td class="p-5 border-b border-slate-100">iOS + Android</td>
+                        <td class="p-5 border-b border-slate-100">Android (iPhone temporarily unavailable)</td>
                         <td class="p-5 border-b border-slate-100">iOS, Android, Web</td>
                     </tr>
                     <tr class="hover:bg-slate-50/50 transition-colors">
@@ -278,14 +287,15 @@
             <p class="text-slate-400 text-lg mb-10">Core tracking is free to start. Optional paid tiers add AI assistance.</p>
             
             <div class="flex flex-wrap justify-center gap-4 mb-4">
-                <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden hover:translate-y-[-3px] transition-transform" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                    <img src="/app-store-badge.svg" alt="Download on the App Store" class="h-16">
+                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-16 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                    <span class="text-xs text-slate-300">iPhone app</span>
+                    <span class="text-sm font-bold">Temporarily unavailable</span>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden hover:translate-y-[-3px] transition-transform" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                     <img src="/google-play-badge.svg" alt="Get it on Google Play" class="h-16">
                 </a>
             </div>
-            <p class="store-listing-names text-xs text-slate-400 mt-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mt-4">Google Play: JoySpend: Mood Expense Tracker</p>
         </div>
     </section>
 
@@ -320,23 +330,36 @@
         var isIOS = /iPhone|iPad|iPod/i.test(ua);
         var isAndroid = /Android/i.test(ua);
         if (!isIOS && !isAndroid) return;
-        var dismissed = localStorage.getItem('app_banner_dismissed');
+        // The homepage already shows the full iPhone notice
+        if (isIOS && document.getElementById('iphone-update')) return;
+        var dismissKey = isIOS ? 'iphone_notice_dismissed' : 'app_banner_dismissed';
+        var dismissed = localStorage.getItem(dismissKey);
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
-        var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|Chrome/i.test(ua);
-        if (isIOS && isSafari) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
-            link.href = 'https://apps.apple.com/app/joyspend/id6756809900';
+            banner.classList.add('is-iphone-notice');
+            banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
+            link.textContent = 'Details';
+            link.removeAttribute('target');
+            link.href = '/#iphone-update';
         } else {
             link.href = 'https://play.google.com/store/apps/details?id=com.joyspend.app';
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
-            localStorage.setItem('app_banner_dismissed', Date.now().toString());
-            if (nav) nav.style.top = '0';
+            localStorage.setItem(dismissKey, Date.now().toString());
+            makeRoom();
         });
     })();
     </script>

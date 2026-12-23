@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
-    <meta name="apple-itunes-app" content="app-id=6756809900">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — JoySpend</title>
     <meta name="description" content="JoySpend's privacy policy. Learn how we protect your financial data with local-first storage, AES-256 encryption, and a commitment not to sell your data.">
@@ -142,6 +141,15 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #fef9c3;
+            border-bottom: 1px solid #fde047;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-close { color: #475569; }
+        .is-iphone-notice .app-install-text { color: #0f172a; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #334155; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; color: #0f172a !important; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -379,23 +387,36 @@
         var isIOS = /iPhone|iPad|iPod/i.test(ua);
         var isAndroid = /Android/i.test(ua);
         if (!isIOS && !isAndroid) return;
-        var dismissed = localStorage.getItem('app_banner_dismissed');
+        // The homepage already shows the full iPhone notice
+        if (isIOS && document.getElementById('iphone-update')) return;
+        var dismissKey = isIOS ? 'iphone_notice_dismissed' : 'app_banner_dismissed';
+        var dismissed = localStorage.getItem(dismissKey);
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
-        var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|Chrome/i.test(ua);
-        if (isIOS && isSafari) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
-            link.href = 'https://apps.apple.com/app/joyspend/id6756809900';
+            banner.classList.add('is-iphone-notice');
+            banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
+            link.textContent = 'Details';
+            link.removeAttribute('target');
+            link.href = '/#iphone-update';
         } else {
             link.href = 'https://play.google.com/store/apps/details?id=com.joyspend.app';
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
-            localStorage.setItem('app_banner_dismissed', Date.now().toString());
-            if (nav) nav.style.top = '0';
+            localStorage.setItem(dismissKey, Date.now().toString());
+            makeRoom();
         });
     })();
     </script>

@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
-    <meta name="apple-itunes-app" content="app-id=6756809900">
 
     <!-- Google Analytics (GA4) — loaded only after user consent -->
     <script>
@@ -68,7 +67,7 @@
     "JoySpend: Expense Tracker",
     "JoySpend: Mood Expense Tracker"
   ],
-  "operatingSystem": "iOS, Android",
+  "operatingSystem": "Android",
   "applicationCategory": "FinanceApplication",
   "offers": [
     {
@@ -95,10 +94,7 @@
   "image": "https://joyspend.tech/favicon.png",
   "description": "Track expenses, income and budgets for free. Understand how purchases feel with emotion tags. Optional paid AI assistance requires sign-in and internet access.",
   "url": "https://joyspend.tech/",
-  "downloadUrl": [
-    "https://apps.apple.com/app/joyspend/id6756809900",
-    "https://play.google.com/store/apps/details?id=com.joyspend.app"
-  ],
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.joyspend.app",
   "featureList": [
     "Expense and income tracking",
     "Budgets and spending insights",
@@ -290,6 +286,15 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #fef9c3;
+            border-bottom: 1px solid #fde047;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-close { color: #475569; }
+        .is-iphone-notice .app-install-text { color: #0f172a; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #334155; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; color: #0f172a !important; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -434,6 +439,20 @@
         </div>
     </nav>
 
+    <!-- IPHONE APP NOTICE (remove when the App Store listing is back) -->
+    <section id="iphone-update" aria-labelledby="iphone-update-title" class="max-w-6xl mx-auto px-6 pt-6 scroll-mt-20">
+        <div class="bg-yellow-100 border border-yellow-300 rounded-3xl p-6 md:px-10 md:py-8 grid md:grid-cols-2 gap-6 md:gap-12">
+            <div>
+                <h2 id="iphone-update-title" class="text-xl font-extrabold text-slate-900 leading-tight mb-3">On iPhone? The app is temporarily unavailable.</h2>
+                <p class="text-slate-700 leading-relaxed">We’re getting it back on the App Store. Until then, you’ll be able to use JoySpend in your browser. The web app is coming soon.</p>
+            </div>
+            <div class="border-t border-yellow-300 pt-6 md:border-t-0 md:pt-0 md:border-l md:pl-12">
+                <h3 class="text-xl font-extrabold text-slate-900 leading-tight mb-3">Your data is safe</h3>
+                <p class="text-slate-700 leading-relaxed">Everything you’ve synced will be there when you sign in to the web app. Still have the app? Don’t delete it. Entries you haven’t synced are only on your phone.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- HERO SECTION -->
     <section id="home" class="max-w-6xl mx-auto px-6 py-12 md:py-20 grid md:grid-cols-2 gap-12 items-center">
         <div>
@@ -443,7 +462,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
                 </span>
-                <span class="font-bold text-xs uppercase tracking-widest text-green-800">Available Now on iOS & Android</span>
+                <span class="font-bold text-xs uppercase tracking-widest text-green-800">Available Now on Android</span>
             </div>
             
             <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
@@ -455,16 +474,17 @@
             
             <!-- Store Badges -->
             <div class="flex flex-wrap justify-center md:justify-start gap-4 mb-6">
-                <!-- App Store Badge -->
-                <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" id="appstore-link" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                    <img src="./app-store-badge.svg" alt="Download on the App Store" class="h-14">
+                <!-- iPhone app status (App Store badge returns here when the listing is back) -->
+                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-14 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                    <span class="text-xs text-slate-300">iPhone app</span>
+                    <span class="text-sm font-bold">Temporarily unavailable</span>
                 </a>
                 <!-- Google Play Badge -->
                 <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" id="playstore-link" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                     <img src="./google-play-badge.svg" alt="Get it on Google Play" class="h-14">
                 </a>
             </div>
-            <p class="store-listing-names text-xs text-slate-400 mb-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mb-4">Google Play: JoySpend: Mood Expense Tracker</p>
 
             <p class="text-sm text-slate-400 flex items-center gap-2">
                 <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
@@ -520,7 +540,7 @@
                 <!-- Floating Labels -->
                 <div class="absolute right-0 sm:-right-12 top-1/4 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 floating-element" style="transform: translateZ(60px)">
                     <span class="bg-green-500 w-8 h-8 rounded-lg flex items-center justify-center text-white">✨</span>
-                    <span class="text-xs font-bold">Available Now!</span>
+                    <span class="text-xs font-bold">On Android now</span>
                 </div>
                 
                 <div class="absolute left-0 sm:-left-8 bottom-1/4 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-xl shadow-lg font-bold text-xs uppercase tracking-wider floating-element" style="animation-delay: 1s;">
@@ -868,23 +888,23 @@
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-10">
                 <h2 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">See the app</h2>
-                <p class="text-slate-500 max-w-2xl mx-auto text-lg">Screenshots from the App Store listing for JoySpend: Expense Tracker. Tag a purchase, review the month, check insights, and set a budget.</p>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">Screenshots from the JoySpend app. Tag a purchase, review the month, check insights, and set a budget.</p>
             </div>
             <div class="screenshot-row">
                 <figure class="screenshot-card">
-                    <img src="/screenshots/app-store-add-transaction.jpg" alt="App Store screenshot of JoySpend’s Add Transaction screen: a $50 education expense with Joyful selected among Joyful, Good, Okay, and Regret.">
+                    <img src="/screenshots/app-store-add-transaction.jpg" alt="Screenshot of JoySpend’s Add Transaction screen: a $50 education expense with Joyful selected among Joyful, Good, Okay, and Regret.">
                     <figcaption>Add an expense and tag how it felt.</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="/screenshots/app-store-transactions.jpg" alt="App Store screenshot of the JoySpend Transactions screen for August 2026, with Joyful, Good, Okay, and Regret filters and entries for restaurants, education, coffee, and movies.">
+                    <img src="/screenshots/app-store-transactions.jpg" alt="Screenshot of the JoySpend Transactions screen for August 2026, with Joyful, Good, Okay, and Regret filters and entries for restaurants, education, coffee, and movies.">
                     <figcaption>Review transactions with their emotion tags.</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="/screenshots/app-store-insights.jpg" alt="App Store screenshot of JoySpend Insights showing a Joy-Per-Spend Score of 4.1 out of 5, with Good at 56 percent, Joyful at 38 percent, Regret at 4 percent, and Okay at 2 percent.">
+                    <img src="/screenshots/app-store-insights.jpg" alt="Screenshot of JoySpend Insights showing a Joy-Per-Spend Score of 4.1 out of 5, with Good at 56 percent, Joyful at 38 percent, Regret at 4 percent, and Okay at 2 percent.">
                     <figcaption>See spending broken down by emotion.</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="/screenshots/app-store-budgets.jpg" alt="App Store screenshot of JoySpend Budget Settings with a monthly total of 1518.97 and category limits for bills, education, entertainment, food, and health.">
+                    <img src="/screenshots/app-store-budgets.jpg" alt="Screenshot of JoySpend Budget Settings with a monthly total of 1518.97 and category limits for bills, education, entertainment, food, and health.">
                     <figcaption>Set a monthly budget and category limits.</figcaption>
                 </figure>
             </div>
@@ -899,14 +919,15 @@
             
             <!-- Store Badges (centered) -->
             <div class="flex flex-wrap justify-center gap-4 mb-2">
-                <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                    <img src="./app-store-badge.svg" alt="Download on the App Store" class="h-16">
+                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-16 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                    <span class="text-xs text-slate-300">iPhone app</span>
+                    <span class="text-sm font-bold">Temporarily unavailable</span>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                     <img src="./google-play-badge.svg" alt="Get it on Google Play" class="h-16">
                 </a>
             </div>
-            <p class="store-listing-names text-xs text-slate-400 mt-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mt-4">Google Play: JoySpend: Mood Expense Tracker</p>
 
             <div class="section-divider w-24 mx-auto mb-8"></div>
 
@@ -1101,23 +1122,36 @@
         var isIOS = /iPhone|iPad|iPod/i.test(ua);
         var isAndroid = /Android/i.test(ua);
         if (!isIOS && !isAndroid) return;
-        var dismissed = localStorage.getItem('app_banner_dismissed');
+        // The homepage already shows the full iPhone notice
+        if (isIOS && document.getElementById('iphone-update')) return;
+        var dismissKey = isIOS ? 'iphone_notice_dismissed' : 'app_banner_dismissed';
+        var dismissed = localStorage.getItem(dismissKey);
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
-        var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|Chrome/i.test(ua);
-        if (isIOS && isSafari) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
-            link.href = 'https://apps.apple.com/app/joyspend/id6756809900';
+            banner.classList.add('is-iphone-notice');
+            banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
+            link.textContent = 'Details';
+            link.removeAttribute('target');
+            link.href = '/#iphone-update';
         } else {
             link.href = 'https://play.google.com/store/apps/details?id=com.joyspend.app';
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
-            localStorage.setItem('app_banner_dismissed', Date.now().toString());
-            if (nav) nav.style.top = '0';
+            localStorage.setItem(dismissKey, Date.now().toString());
+            makeRoom();
         });
     })();
     </script>

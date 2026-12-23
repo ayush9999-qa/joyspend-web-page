@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
-    <meta name="apple-itunes-app" content="app-id=6756809900">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mint Alternative, Free to Start — JoySpend</title>
     <meta name="description" content="Mint shut down in January 2024. JoySpend is a manual Mint alternative — free core tracking with optional paid AI, privacy-first, works offline, and adds emotion tracking so you understand how your spending makes you feel. No bank connection required.">
@@ -101,6 +100,15 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #fef9c3;
+            border-bottom: 1px solid #fde047;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-close { color: #475569; }
+        .is-iphone-notice .app-install-text { color: #0f172a; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #334155; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; color: #0f172a !important; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -199,14 +207,15 @@
         <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">A Mint Alternative, Free to Start</h1>
         <p class="text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">Mint closed forever in January 2024 — leaving 20 million users without an expense tracker. JoySpend offers manual expense tracking, budgets and emotion insights. Core tracking is free; optional subscriptions add AI assistance. No bank connection needed.</p>
         <div class="flex flex-wrap justify-center gap-4">
-            <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden shadow-lg" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                <img src="/app-store-badge.svg" alt="Download on the App Store" class="h-14">
+            <a href="/#iphone-update" class="inline-flex flex-col justify-center h-14 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                <span class="text-xs text-slate-300">iPhone app</span>
+                <span class="text-sm font-bold">Temporarily unavailable</span>
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden shadow-lg" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                 <img src="/google-play-badge.svg" alt="Get it on Google Play" class="h-14">
             </a>
         </div>
-            <p class="store-listing-names text-xs text-slate-400 mt-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mt-4">Google Play: JoySpend: Mood Expense Tracker</p>
     </section>
 
     <!-- WHAT HAPPENED TO MINT? -->
@@ -232,7 +241,7 @@
                 <tbody class="text-slate-600">
                     <tr class="bg-slate-50">
                         <td class="p-5 border-b border-slate-100 font-semibold text-slate-900">Still Available</td>
-                        <td class="p-5 border-b border-slate-100 font-bold text-green-600">✅ Active on iOS & Android</td>
+                        <td class="p-5 border-b border-slate-100 font-bold text-green-600">✅ Active on Android</td>
                         <td class="p-5 border-b border-slate-100 font-medium text-red-500">❌ Shut down Jan 2024</td>
                     </tr>
                     <tr>
@@ -268,7 +277,7 @@
                         <td class="p-5 border-b border-slate-100">❌ US only</td>
                     </tr>
                     <tr class="bg-slate-50">
-                        <td class="p-5 border-b border-slate-100 font-semibold text-slate-900">iOS + Android</td>
+                        <td class="p-5 border-b border-slate-100 font-semibold text-slate-900">Android (iPhone temporarily unavailable)</td>
                         <td class="p-5 border-b border-slate-100 font-bold text-slate-800">✅ Both</td>
                         <td class="p-5 border-b border-slate-100">Was both (now unavailable)</td>
                     </tr>
@@ -306,7 +315,7 @@
         <p class="text-slate-600 text-lg leading-relaxed mb-8">You don't need to import your old Mint data to get started. Simply download JoySpend, add your recurring expenses, and tag your purchases with emotions as you make them. Review your records over time to understand your spending patterns.</p>
         <div class="flex flex-wrap justify-center gap-3">
             <span class="bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-4 py-2 text-sm font-bold">🎉 Free core · paid AI available</span>
-            <span class="bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-4 py-2 text-sm font-bold">📱 iOS & Android</span>
+            <span class="bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-4 py-2 text-sm font-bold">📱 Android · Web app coming soon</span>
             <span class="bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-4 py-2 text-sm font-bold">🔒 No Bank Login Required</span>
         </div>
     </section>
@@ -318,14 +327,15 @@
             <p class="text-slate-400 text-lg mb-10">No account required. No bank connection. Core manual tracking works offline. Sync, AI and rate refreshes require internet.</p>
             
             <div class="flex flex-wrap justify-center gap-4 mb-4">
-                <a href="https://apps.apple.com/app/joyspend/id6756809900" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Download JoySpend: Expense Tracker on the App Store">
-                    <img src="/app-store-badge.svg" alt="Download on the App Store" class="h-16">
+                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-16 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                    <span class="text-xs text-slate-300">iPhone app</span>
+                    <span class="text-sm font-bold">Temporarily unavailable</span>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="store-badge inline-block rounded-xl overflow-hidden" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
                     <img src="/google-play-badge.svg" alt="Get it on Google Play" class="h-16">
                 </a>
             </div>
-            <p class="store-listing-names text-xs text-slate-400 mt-4">App Store: JoySpend: Expense Tracker · Google Play: JoySpend: Mood Expense Tracker</p>
+            <p class="store-listing-names text-xs text-slate-400 mt-4">Google Play: JoySpend: Mood Expense Tracker</p>
         </div>
     </section>
 
@@ -362,23 +372,36 @@
         var isIOS = /iPhone|iPad|iPod/i.test(ua);
         var isAndroid = /Android/i.test(ua);
         if (!isIOS && !isAndroid) return;
-        var dismissed = localStorage.getItem('app_banner_dismissed');
+        // The homepage already shows the full iPhone notice
+        if (isIOS && document.getElementById('iphone-update')) return;
+        var dismissKey = isIOS ? 'iphone_notice_dismissed' : 'app_banner_dismissed';
+        var dismissed = localStorage.getItem(dismissKey);
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
-        var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|Chrome/i.test(ua);
-        if (isIOS && isSafari) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
-            link.href = 'https://apps.apple.com/app/joyspend/id6756809900';
+            banner.classList.add('is-iphone-notice');
+            banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
+            link.textContent = 'Details';
+            link.removeAttribute('target');
+            link.href = '/#iphone-update';
         } else {
             link.href = 'https://play.google.com/store/apps/details?id=com.joyspend.app';
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
-            localStorage.setItem('app_banner_dismissed', Date.now().toString());
-            if (nav) nav.style.top = '0';
+            localStorage.setItem(dismissKey, Date.now().toString());
+            makeRoom();
         });
     })();
     </script>
