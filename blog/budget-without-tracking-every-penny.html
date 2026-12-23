@@ -168,6 +168,14 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #0f172a;
+            border-bottom: 0;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-text { color: #ffffff; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #cbd5e1; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -449,8 +457,8 @@
             <h2 class="text-3xl font-black mb-4">Budget Smarter, Not Harder</h2>
             <p class="text-slate-400 mb-8">JoySpend’s core tracking is free; AI plans are optional paid upgrades. Track emotions, not just expenses. No account required.</p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-14 px-5 rounded-xl border border-slate-300 bg-slate-100 text-left text-slate-700 hover:bg-white transition-colors">
-                    <span class="text-xs">iPhone app</span>
+                <a href="/#iphone-update" class="inline-flex flex-col justify-center h-14 px-4 rounded-lg border border-slate-500 bg-slate-900 text-left text-white hover:bg-slate-800 transition-colors">
+                    <span class="text-xs text-slate-300">iPhone app</span>
                     <span class="text-sm font-bold">Temporarily unavailable</span>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.joyspend.app" target="_blank" rel="noopener noreferrer" class="inline-block rounded-xl overflow-hidden hover:translate-y-[-3px] transition-transform" aria-label="Get JoySpend: Mood Expense Tracker on Google Play">
@@ -492,8 +500,9 @@
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
+            banner.classList.add('is-iphone-notice');
             banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
-            banner.querySelector('.app-install-text span').textContent = 'Your data is safe. Web app coming soon.';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
             link.textContent = 'Details';
             link.removeAttribute('target');
             link.href = '/#iphone-update';
@@ -502,13 +511,18 @@
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        document.body.style.paddingTop = banner.offsetHeight + 'px';
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
             localStorage.setItem(dismissKey, Date.now().toString());
-            document.body.style.paddingTop = '';
-            if (nav) nav.style.top = '0';
+            makeRoom();
         });
     })();
     </script>

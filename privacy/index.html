@@ -141,6 +141,14 @@
             border-bottom: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
+        .app-install-banner.is-iphone-notice {
+            background: #0f172a;
+            border-bottom: 0;
+        }
+        .is-iphone-notice .app-install-icon { display: none; }
+        .is-iphone-notice .app-install-text { color: #ffffff; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #cbd5e1; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -385,8 +393,9 @@
         if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
         var link = document.getElementById('app-install-link');
         if (isIOS) {
+            banner.classList.add('is-iphone-notice');
             banner.querySelector('.app-install-text strong').textContent = 'iPhone app temporarily unavailable';
-            banner.querySelector('.app-install-text span').textContent = 'Your data is safe. Web app coming soon.';
+            banner.querySelector('.app-install-text span').textContent = 'Web app coming soon. Your data is safe.';
             link.textContent = 'Details';
             link.removeAttribute('target');
             link.href = '/#iphone-update';
@@ -395,13 +404,18 @@
         }
         banner.style.display = '';
         var nav = document.querySelector('nav.sticky');
-        document.body.style.paddingTop = banner.offsetHeight + 'px';
-        if (nav) nav.style.top = banner.offsetHeight + 'px';
+        function makeRoom() {
+            document.body.style.paddingTop = banner.offsetHeight ? banner.offsetHeight + 'px' : '';
+            if (nav) nav.style.top = banner.offsetHeight + 'px';
+        }
+        makeRoom();
+        // The banner height changes when the web font loads or the phone rotates
+        if (document.fonts) document.fonts.ready.then(makeRoom);
+        window.addEventListener('resize', makeRoom);
         document.getElementById('app-install-close').addEventListener('click', function() {
             banner.style.display = 'none';
             localStorage.setItem(dismissKey, Date.now().toString());
-            document.body.style.paddingTop = '';
-            if (nav) nav.style.top = '0';
+            makeRoom();
         });
     })();
     </script>
