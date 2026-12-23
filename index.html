@@ -287,13 +287,14 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
         .app-install-banner.is-iphone-notice {
-            background: #0f172a;
-            border-bottom: 0;
+            background: #fde68a;
+            border-bottom: 1px solid #fcd34d;
         }
         .is-iphone-notice .app-install-icon { display: none; }
-        .is-iphone-notice .app-install-text { color: #ffffff; font-size: 14px; }
-        .is-iphone-notice .app-install-text span { color: #cbd5e1; font-size: 12px; }
-        .is-iphone-notice .app-install-btn { background: none; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
+        .is-iphone-notice .app-install-close { color: #475569; }
+        .is-iphone-notice .app-install-text { color: #0f172a; font-size: 14px; }
+        .is-iphone-notice .app-install-text span { color: #334155; font-size: 12px; }
+        .is-iphone-notice .app-install-btn { background: none; color: #0f172a !important; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; }
         .app-install-banner-inner {
             max-width: 72rem;
             margin: 0 auto;
@@ -440,14 +441,14 @@
 
     <!-- IPHONE APP NOTICE (remove when the App Store listing is back) -->
     <section id="iphone-update" aria-labelledby="iphone-update-title" class="max-w-6xl mx-auto px-6 pt-6 scroll-mt-20">
-        <div class="bg-slate-900 rounded-3xl p-6 md:px-10 md:py-8 grid md:grid-cols-2 gap-6 md:gap-12">
+        <div class="bg-amber-200 border border-amber-300 rounded-3xl p-6 md:px-10 md:py-8 grid md:grid-cols-2 gap-6 md:gap-12">
             <div>
-                <h2 id="iphone-update-title" class="text-xl font-extrabold text-white leading-tight mb-3">On iPhone? The app is temporarily unavailable.</h2>
-                <p class="text-slate-300 leading-relaxed">We’re getting it back on the App Store. Until then, you’ll be able to use JoySpend in your browser. The web app is coming soon.</p>
+                <h2 id="iphone-update-title" class="text-xl font-extrabold text-slate-900 leading-tight mb-3">On iPhone? The app is temporarily unavailable.</h2>
+                <p class="text-slate-700 leading-relaxed">We’re getting it back on the App Store. Until then, you’ll be able to use JoySpend in your browser. The web app is coming soon.</p>
             </div>
-            <div class="border-t border-slate-700 pt-6 md:border-t-0 md:pt-0 md:border-l md:pl-12">
-                <h3 class="text-xl font-extrabold text-white leading-tight mb-3">Your data is safe</h3>
-                <p class="text-slate-300 leading-relaxed">Everything you’ve synced will be there when you sign in to the web app. Still have the app? Don’t delete it. Entries you haven’t synced are only on your phone.</p>
+            <div class="border-t border-amber-400 pt-6 md:border-t-0 md:pt-0 md:border-l md:pl-12">
+                <h3 class="text-xl font-extrabold text-slate-900 leading-tight mb-3">Your data is safe</h3>
+                <p class="text-slate-700 leading-relaxed">Everything you’ve synced will be there when you sign in to the web app. Still have the app? Don’t delete it. Entries you haven’t synced are only on your phone.</p>
             </div>
         </div>
     </section>
