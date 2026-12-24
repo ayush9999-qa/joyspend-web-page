@@ -1,0 +1,7 @@
+# Keeps the files used to rebuild styles.css off the published site.
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - input.css
