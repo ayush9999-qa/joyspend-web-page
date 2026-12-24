@@ -6,14 +6,14 @@
     <link rel="apple-touch-icon" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — JoySpend</title>
-    <meta name="description" content="JoySpend's privacy policy. Learn how we protect your financial data with local-first storage, AES-256 encryption, and a commitment not to sell your data.">
+    <meta name="description" content="JoySpend's privacy policy: what data we keep and why, how AI features and usage statistics work, how long we keep data, and your choices.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://joyspend.tech/privacy">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://joyspend.tech/privacy">
     <meta property="og:title" content="Privacy Policy — JoySpend">
-    <meta property="og:description" content="JoySpend's privacy policy. Learn how we protect your financial data with local-first storage, AES-256 encryption, and a commitment not to sell your data.">
+    <meta property="og:description" content="JoySpend's privacy policy: what data we keep and why, how AI features and usage statistics work, how long we keep data, and your choices.">
     <meta property="og:image" content="https://joyspend.tech/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
     <meta name="twitter:site" content="@JoySpend">
     <meta name="twitter:creator" content="@JoySpend">
     <meta name="twitter:title" content="Privacy Policy — JoySpend">
-    <meta name="twitter:description" content="JoySpend's privacy policy. Learn how we protect your financial data with local-first storage, AES-256 encryption, and a commitment not to sell your data.">
+    <meta name="twitter:description" content="JoySpend's privacy policy: what data we keep and why, how AI features and usage statistics work, how long we keep data, and your choices.">
     <meta name="twitter:image" content="https://joyspend.tech/og-image.png">
     <meta name="twitter:image:alt" content="JoySpend — Track how every expense makes you feel">
 
@@ -75,59 +75,56 @@
             font-weight: 800;
             color: #0F172A;
             margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .policy-section h2 .section-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-            background: #2D5BFF;
-            color: white;
-            border-radius: 0.625rem;
-            font-size: 0.875rem;
-            font-weight: 800;
-            flex-shrink: 0;
         }
         .policy-section p,
         .policy-section li {
-            color: #64748B;
+            color: #475569;
             line-height: 1.8;
             font-size: 0.9375rem;
         }
+        .policy-section p + p,
+        .policy-section table + p {
+            margin-top: 1rem;
+        }
+        .policy-section strong {
+            color: #1E293B;
+        }
         .policy-section ul {
-            list-style: none;
-            padding: 0;
+            list-style: disc;
+            padding-left: 1.25rem;
             margin: 1rem 0;
         }
-        .policy-section ul li {
-            padding-left: 1.75rem;
-            position: relative;
+        .policy-section li {
             margin-bottom: 0.5rem;
         }
-        .policy-section ul li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
+        .policy-section li::marker {
             color: #2D5BFF;
+        }
+        .policy-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        .policy-section th,
+        .policy-section td {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.75rem 1rem 0.75rem 0;
+            border-bottom: 1px solid #E2E8F0;
+            color: #475569;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+        .policy-section th {
+            color: #0F172A;
             font-weight: 700;
         }
-
-        .highlight-box {
-            background: linear-gradient(135deg, #EFF6FF 0%, #F0F0FF 100%);
-            border: 1px solid #DBEAFE;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            margin: 1.5rem 0;
-        }
-        .highlight-box p {
-            color: #1E40AF;
-            font-weight: 600;
-            font-size: 0.9375rem;
-            line-height: 1.7;
+        @media (max-width: 640px) {
+            .policy-section th,
+            .policy-section td {
+                font-size: 0.8125rem;
+                padding-right: 0.625rem;
+            }
         }
 
         /* Smart App Install Banner */
@@ -237,121 +234,133 @@
         </div>
     </nav>
 
-    <!-- HERO HEADER -->
-    <section class="max-w-4xl mx-auto px-6 pt-16 pb-8 text-center">
-        <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 px-4 py-2 rounded-full mb-6">
-            <span class="text-lg">🔒</span>
-            <span class="font-bold text-xs uppercase tracking-widest text-blue-800">Your Data, Your Control</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 leading-tight">Privacy Policy</h1>
-        <p class="text-slate-500 text-lg max-w-2xl mx-auto">We believe your financial life is deeply personal. JoySpend is designed from the ground up to keep your data private and secure.</p>
-
+    <!-- HEADER -->
+    <section class="max-w-3xl mx-auto px-6 pt-16 pb-4">
+        <h1 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight">Privacy Policy</h1>
     </section>
 
     <!-- POLICY CONTENT -->
     <section class="max-w-3xl mx-auto px-6 pb-20">
 
-        <!-- 1. Introduction -->
         <div class="policy-section">
-            <h2><span class="section-number">1</span> Introduction</h2>
-            <p>JoySpend ("we", "us", or "our") is an expense tracker app available on iOS and Android, free to start with optional paid tiers, that lets you track your spending and tag emotions to every transaction. This Privacy Policy explains what data we collect, how we use it, and how we protect it.</p>
-            <p style="margin-top: 0.75rem;">This policy applies to the JoySpend mobile application and the website at <a href="https://joyspend.tech" class="joy-blue-text font-semibold hover:underline">joyspend.tech</a>.</p>
+            <p><strong>Last updated: 24 December 2026</strong></p>
+            <p>This policy covers the JoySpend apps for iPhone and Android, the web app and joyspend.tech. JoySpend is run by Ayush Goel, 16/83 Baan siri, Khlong Toei, Bangkok - 10110. Contact us at <a href="mailto:support@joyspend.tech" class="joy-blue-text font-semibold hover:underline">support@joyspend.tech</a>.</p>
         </div>
 
-        <!-- 2. Information We Collect -->
         <div class="policy-section">
-            <h2><span class="section-number">2</span> Information We Collect</h2>
-            <p>JoySpend follows a <strong class="text-slate-800">local-first model</strong>. Your data is stored on your device by default. We only receive data when you log in for multi-device sync. If you do not want to share data, use the app without login.</p>
-
-            <h3 style="font-weight: 700; color: #334155; margin: 1.25rem 0 0.5rem; font-size: 1.05rem;">Data stored locally on your device</h3>
+            <h2>The short version</h2>
             <ul>
-                <li>Transaction details — amounts, categories, dates, and notes</li>
-                <li>Emotion tags (Joyful, Good, Okay, or Regret) assigned to transactions and used to calculate your Joy Score</li>
-                <li>Budget and recurring expense configurations</li>
-                <li>Currency preferences and app settings</li>
-            </ul>
-            <p>Your Joy Score is a calculated, amount-weighted summary of expense emotion tags. It is separate from the four emotion choices you select for a transaction.</p>
-
-            <h3 style="font-weight: 700; color: #334155; margin: 1.25rem 0 0.5rem; font-size: 1.05rem;">Data synced to the cloud (optional)</h3>
-            <ul>
-                <li>If you enable cloud sync, the above data is encrypted and synced to secure cloud servers so you can access it across devices</li>
-                <li>Your authentication credentials (email or social login) used to create a sync account</li>
-            </ul>
-
-            <h3 style="font-weight: 700; color: #334155; margin: 1.25rem 0 0.5rem; font-size: 1.05rem;">Data we do NOT collect</h3>
-            <ul>
-                <li>We do not access your bank accounts, credit cards, or financial institutions</li>
-                <li>We do not collect your location, contacts, or browsing history</li>
-                <li>We do not use third-party trackers, analytics, or advertising SDKs in the app</li>
+                <li>In the phone apps, you can track spending without an account. Your records then stay on your device.</li>
+                <li>If you sign in, your records are copied to our cloud so they appear on your other devices.</li>
+                <li>JoySpend’s AI features use Google Gemini. We ask before we send anything to it.</li>
+                <li>We don’t sell your data or use it for advertising.</li>
+                <li>We never ask for your bank login.</li>
             </ul>
         </div>
 
-        <!-- 3. How We Use Your Information -->
         <div class="policy-section">
-            <h2><span class="section-number">3</span> How We Use Your Information</h2>
-            <p>We use your information to provide and improve the JoySpend app experience:</p>
-            <ul>
-                <li>Display your transactions, budgets, and insights within the app</li>
-                <li>Sync your data across devices when cloud sync is enabled</li>
-                <li>Provide customer support when you reach out to us</li>
-            </ul>
-            <div class="highlight-box">
-                <p>🛡️ We do not use your data for advertising, profiling, marketing, or any purpose other than delivering the app's core functionality to you.</p>
-            </div>
+            <h2>What we keep, and why</h2>
+            <table>
+                <thead>
+                    <tr><th scope="col">Data</th><th scope="col">When</th><th scope="col">Why</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Transactions: amount, date, category, feeling, notes, account name</td><td>On your device always; in our cloud if you sign in</td><td>To run the app and sync your devices</td></tr>
+                    <tr><td>Budgets, goals, recurring items, categories and settings</td><td>The same</td><td>The same</td></tr>
+                    <tr><td>Name, email address and profile photo from Google or Apple</td><td>If you sign in</td><td>To run your account</td></tr>
+                    <tr><td>Subscription plan and purchase status</td><td>If you use a paid plan</td><td>To unlock paid features</td></tr>
+                    <tr><td>Number of AI messages used, and a scrambled fingerprint of each message</td><td>If you use AI</td><td>To apply limits and prevent double counting</td></tr>
+                    <tr><td>Latest AI daily insight</td><td>If you use AI</td><td>To avoid creating it twice</td></tr>
+                    <tr><td>Crash reports: device type, app version, error details and a random installation ID, plus a scrambled account reference if you sign in</td><td>When something fails</td><td>To fix problems</td></tr>
+                    <tr><td>Usage statistics: features opened, counts and plan type</td><td>Only if you allow it</td><td>To see which features are useful</td></tr>
+                </tbody>
+            </table>
+            <p>Usage statistics and crash reports are designed to leave out amounts, notes and category names.</p>
+            <p><strong>Older app versions:</strong> before version 2.2.0, the phone apps collected usage statistics without asking, and used AI in paid plans without a separate question. Update the app to get these choices.</p>
         </div>
 
-        <!-- 4. Data Storage & Security -->
         <div class="policy-section">
-            <h2><span class="section-number">4</span> Data Storage & Security</h2>
-            <p>Security is foundational to how JoySpend is built:</p>
+            <h2>Our legal reasons</h2>
             <ul>
-                <li>All data is stored <strong class="text-slate-800">locally on your device</strong> by default — no account required</li>
-                <li>Cloud-synced data is encrypted at rest and in transit using <strong class="text-slate-800">AES-256 encryption</strong></li>
-                <li>Cloud infrastructure is hosted on <strong class="text-slate-800">Google Cloud Platform</strong>, which complies with industry-leading security standards</li>
-                <li>We do not store your data on any servers unless you explicitly enable cloud sync</li>
-            </ul>
-        </div>
-
-        <!-- 5. Data Sharing -->
-        <div class="policy-section">
-            <h2><span class="section-number">5</span> Data Sharing</h2>
-            <div class="highlight-box">
-                <p>🚫 JoySpend does not sell, rent, or trade your personal data or spending habits to advertisers or data brokers.</p>
-            </div>
-            <p style="margin-top: 1rem;">We may share data only in the following limited circumstances:</p>
-            <ul>
-                <li>With cloud infrastructure providers (Google Cloud) solely to deliver the sync service — they do not have access to your decrypted data</li>
-                <li>If required by law, regulation, or valid legal process</li>
+                <li><strong>To provide the service you asked for:</strong> your account, sync, subscription and AI message limits. Without this data, those features can’t work.</li>
+                <li><strong>Your permission:</strong> AI features and usage statistics. You can say no or change your mind, and the rest of JoySpend still works.</li>
+                <li><strong>Our legitimate interest in keeping JoySpend safe and working:</strong> crash reports, server logs and checks that requests come from the real app. You can object to this.</li>
             </ul>
         </div>
 
-        <!-- 6. Your Rights & Control -->
         <div class="policy-section">
-            <h2><span class="section-number">6</span> Your Rights & Control</h2>
-            <p>You can manage your data from the app:</p>
+            <h2>AI features</h2>
+            <p>JoySpend Coach and the daily insight are optional paid features. If you allow them, our server sends Google Gemini:</p>
             <ul>
-                <li><strong class="text-slate-800">Delete your account</strong> — You can permanently delete your cloud account and all associated data from within the app at any time</li>
-                <li><strong class="text-slate-800">Use without an account</strong> — Core tracking can be used offline without creating an account. In that mode, your records stay on your device</li>
+                <li>the questions you type and recent messages in that chat</li>
+                <li>the spending details needed to answer: totals or individual transactions, with amount, category, date and feeling</li>
+                <li>your goals, and category and feeling totals for the daily insight</li>
+            </ul>
+            <p>We leave out transaction notes, account names, your email address and record IDs. We also remove details that look like phone, card or account numbers from what you type. This automatic removal can miss things, so please don’t type sensitive details into the chat.</p>
+            <p>Your chats are stored on your device, not in our cloud. You can withdraw permission at any time in <strong>Profile → AI &amp; your data</strong>.</p>
+        </div>
 
+        <div class="policy-section">
+            <h2>Companies that process data for us</h2>
+            <table>
+                <thead>
+                    <tr><th scope="col">Company</th><th scope="col">What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Google (Firebase and Google Cloud)</td><td>Sign-in, cloud storage, servers, crash reports and checks that requests come from the real app</td></tr>
+                    <tr><td>Google (Gemini)</td><td>AI answers and insights, if you allow them</td></tr>
+                    <tr><td>Google Analytics</td><td>Usage statistics, if you allow them</td></tr>
+                    <tr><td>RevenueCat</td><td>Subscription status. It receives an account ID, or a random ID if you are not signed in</td></tr>
+                    <tr><td>Apple and Google Play</td><td>Payments. We never see your card number</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Where your data goes:</strong> our cloud database is in Mumbai, India. Sign-in details and AI requests are processed in the United States. The companies above may also process data in other countries, where privacy laws may differ from yours.</p>
+            <p>We send data abroad because it is needed to provide the service you asked for or, for AI and usage statistics, because you agreed. Google’s and RevenueCat’s data processing terms require them to protect it.</p>
+            <p>We may also disclose data when the law requires it.</p>
+        </div>
+
+        <div class="policy-section">
+            <h2>Security</h2>
+            <p>Data is encrypted while it travels and while it is stored in Google’s cloud. JoySpend’s authorised operators, and Google as our cloud provider, could technically access synced data. Other JoySpend users can’t.</p>
+        </div>
+
+        <div class="policy-section">
+            <h2>How long we keep it</h2>
+            <ul>
+                <li><strong>On your device:</strong> until you delete it or remove the app.</li>
+                <li><strong>In our cloud:</strong> until you delete the item or your account.</li>
+                <li><strong>Crash reports:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="joy-blue-text font-semibold hover:underline">90 days</a>, after which Google begins removing them.</li>
+                <li><strong>Usage statistics:</strong> 2 months for data about individual devices. Combined totals may be kept longer.</li>
+                <li><strong>Server logs:</strong> 30 days. They use a scrambled account reference and do not include chat text. Google’s security audit logs are kept for 400 days.</li>
+                <li><strong>AI usage records:</strong> about 30 days. The count of messages used stays until you delete your account.</li>
             </ul>
         </div>
 
-        <!-- 7. Children's Privacy -->
         <div class="policy-section">
-            <h2><span class="section-number">7</span> Children's Privacy</h2>
-            <p>JoySpend is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child under 13 has provided data through our app, please contact us and we will promptly delete it.</p>
+            <h2>Your choices and rights</h2>
+            <ul>
+                <li><strong>Use JoySpend without an account.</strong> This works in the phone apps; the web app needs an account. Crash reports and a random subscription ID are still sent.</li>
+                <li><strong>Turn usage statistics or AI on or off</strong> in Profile.</li>
+                <li><strong>Export or delete your coaching data</strong> in Profile → AI &amp; your data.</li>
+                <li><strong>Delete your account</strong> in Profile, or through <a href="/delete-account/" class="joy-blue-text font-semibold hover:underline">https://joyspend.tech/delete-account/</a>. This removes your synced records. Crash reports expire as described above, and Apple, Google Play and RevenueCat keep their own purchase records.</li>
+                <li><strong>Ask us</strong> for a copy of your data, a correction, deletion, or to stop or limit how we use it. You can also withdraw consent, or complain to your data protection authority. In Thailand this is the Personal Data Protection Committee.</li>
+            </ul>
+            <p>Email <a href="mailto:support@joyspend.tech" class="joy-blue-text font-semibold hover:underline">support@joyspend.tech</a>. We answer within 30 days.</p>
         </div>
 
-        <!-- 8. Contact Us -->
         <div class="policy-section">
-            <h2><span class="section-number">8</span> Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy or your data, reach out to us at:</p>
-            <div style="margin-top: 1rem; padding: 1.5rem; background: #F8FAFC; border-radius: 1rem; border: 1px solid #E2E8F0;">
-                <p style="margin: 0;">
-                    <span style="font-weight: 700; color: #0F172A;">Email:</span> 
-                    <a href="mailto:support@joyspend.tech" class="joy-blue-text font-semibold hover:underline">support@joyspend.tech</a>
-                </p>
-            </div>
+            <h2>Website</h2>
+            <p>Our website uses Google Analytics only if you accept it. The account deletion form on the website is hosted by Google Forms.</p>
+        </div>
+
+        <div class="policy-section">
+            <h2>Age</h2>
+            <p>JoySpend is for people aged 18 or over. If adulthood starts later where you live, such as at 20 in Thailand, you need a parent’s or guardian’s permission until then. If you believe someone under 18 has given us data, contact us and we will delete it.</p>
+        </div>
+
+        <div class="policy-section">
+            <h2>Changes</h2>
+            <p>We will post changes here and update the date. We will tell you in the app before a change that affects how we use your financial data.</p>
         </div>
 
     </section>
