@@ -622,7 +622,7 @@
     <section id="plans" class="py-20 bg-white">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-12">
-                <span class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">Choose your level of support</span>
+                <span class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">Choose your plan</span>
                 <h2 class="text-4xl font-black text-slate-900 mt-5 mb-4 tracking-tight">Start free. Add AI when it helps.</h2>
                 <p class="text-slate-500 max-w-2xl mx-auto text-lg">Free includes your core money tools. Plus adds spending questions and chat logging; Pro adds goal planning. AI plans require sign-in and internet access.</p>
                 <div class="billing-toggle" role="group" aria-label="Choose a billing period">
@@ -940,9 +940,6 @@
                         support@joyspend.tech
                     </a>
                 </div>
-                <a href="https://buymeacoffee.com/joyspend" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-amber-900 font-bold px-6 py-3 rounded-full transition-all hover:translate-y-[-2px] hover:shadow-lg shadow-amber-400/30 text-sm uppercase tracking-wide">
-                    <span class="text-lg">☕</span> Support the Developer
-                </a>
             </div>
         </div>
     </section>
@@ -968,9 +965,6 @@
                 <a href="/refunds" class="hover:text-slate-700 transition-colors">Refunds</a>
                 <a href="/delete-account" class="hover:text-slate-700 transition-colors">Delete account</a>
                 <a href="mailto:support@joyspend.tech" class="hover:text-slate-700 transition-colors">Support</a>
-                <a href="https://buymeacoffee.com/joyspend" target="_blank" rel="noopener noreferrer" class="hover:text-slate-700 transition-colors flex items-center gap-1.5">
-                    <span>☕</span> Support the Developer
-                </a>
             </div>
         </div>
     </footer>
@@ -1093,13 +1087,6 @@
                             store: isAppStore ? 'app_store' : 'play_store',
                             link_url: badge.href
                         });
-                    });
-                });
-
-                // Track "Support the Developer" clicks
-                document.querySelectorAll('a[href*="buymeacoffee"]').forEach(link => {
-                    link.addEventListener('click', () => {
-                        gtag('event', 'support_developer_click');
                     });
                 });
 
